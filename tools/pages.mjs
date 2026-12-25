@@ -1,0 +1,2 @@
+// lists pages of the private test browser and closes leftovers
+import puppeteer from 'puppeteer-core'; import fs from 'node:fs'; const b=await puppeteer.connect({browserWSEndpoint:fs.readFileSync(process.argv[2]+'/ws.txt','utf8'),defaultViewport:null}); const P=await b.pages(); for(const p of P) console.log(p.url()); for(const p of P.slice(1)) await p.close(); if(P[0]&&P[0].url()!=='about:blank') await P[0].goto('about:blank'); b.disconnect(); process.exit(0);

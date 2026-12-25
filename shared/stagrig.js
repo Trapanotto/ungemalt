@@ -1,0 +1,3 @@
+const L=(n,p,x,y,z)=>({n,p,x,y,z}); export const SB=[L('hips',null,0,3.0,-1.05),L('spine','hips',0,3.08,-.1),L('chest','spine',0,3.12,.75),L('neck1','chest',0,3.55,1.25),L('neck2','neck1',0,4.15,1.68),L('head','neck2',0,4.82,1.98),L('tail','hips',0,3.35,-1.75)];
+for(const [s,q] of [['L',1],['R',-1]]) SB.push(L('fu'+s,'chest',.46*q,2.80,.85),L('fl'+s,'fu'+s,.46*q,1.92,.68),L('fc'+s,'fl'+s,.44*q,1.08,.84),L('ff'+s,'fc'+s,.44*q,.24,.80),L('hu'+s,'hips',.46*q,2.85,-1.10),L('hl'+s,'hu'+s,.50*q,1.95,-.72),L('hc'+s,'hl'+s,.46*q,1.12,-1.40),L('hf'+s,'hc'+s,.45*q,.24,-1.22));
+export const SBI=Object.fromEntries(SB.map((b,i)=>[b.n,i]));
